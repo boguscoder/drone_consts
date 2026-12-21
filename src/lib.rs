@@ -1,5 +1,13 @@
 #![no_std]
 
+pub mod link {
+    pub const NCM_MAC: [u8; 6] = [0x02, 0xDE, 0xAD, 0xBE, 0xEF, 0x01];
+    pub const NCM_HOST_MAC: [u8; 6] = [0x02, 0xDE, 0xAD, 0xBE, 0xEF, 0x02];
+    pub const NET_IP: [u8; 4] = [192, 168, 7, 1];
+    pub const DHCP_LEASE_IP: [u8; 4] = [192, 168, 7, 20];
+    pub const TELE_PORT: u16 = 5761;
+}
+
 pub mod params {
     use num_enum::TryFromPrimitive;
     use strum_macros::{EnumCount, EnumIter};
@@ -85,16 +93,26 @@ pub mod params {
                 ParamId::AngleP => "Tilt error -> rate target; higher = snappier self-level",
                 ParamId::AhrsBeta => "Madgwick gain: high = fast but noisy, low = smooth but slow",
                 ParamId::DFilterHz => "Low-pass on rate D-term - lower is smoother, adds lag",
-                ParamId::AltDFilterHz => "Low-pass on altitude D-term - lower is smoother, adds lag",
+                ParamId::AltDFilterHz => {
+                    "Low-pass on altitude D-term - lower is smoother, adds lag"
+                }
                 ParamId::PidLimitMin => "PID output clamp low - limits negative push",
                 ParamId::PidLimitMax => "PID output clamp high - limits positive push",
                 ParamId::PidILimit => "Integrator clamp - anti-windup ceiling",
                 ParamId::MaxLeanAngle => "Max tilt at full stick (deg)",
                 ParamId::YawRate => "Max yaw rate at full stick (deg/s)",
-                ParamId::TauAlt => "Baro correction time for altitude (s) - smaller locks faster, noisier",
-                ParamId::TauVel => "Baro correction time for velocity (s) - smaller locks faster, noisier",
-                ParamId::AzFilterHz => "AccZ low-pass before integration - lower = smoother but laggier",
-                ParamId::ITermThrottleLimit => "Integrator only active above this throttle fraction",
+                ParamId::TauAlt => {
+                    "Baro correction time for altitude (s) - smaller locks faster, noisier"
+                }
+                ParamId::TauVel => {
+                    "Baro correction time for velocity (s) - smaller locks faster, noisier"
+                }
+                ParamId::AzFilterHz => {
+                    "AccZ low-pass before integration - lower = smoother but laggier"
+                }
+                ParamId::ITermThrottleLimit => {
+                    "Integrator only active above this throttle fraction"
+                }
                 ParamId::MaxPower => "Hard ceiling on motor output",
             }
         }
